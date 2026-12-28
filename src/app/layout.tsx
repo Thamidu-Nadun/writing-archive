@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import { Cormorant, Lora } from "next/font/google";
+import "./globals.css";
+import Navbar from "../components/Navbar/Navbar";
+import Footer from "../components/Footer/Footer";
+
+const cormorant = Cormorant({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-lora",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "unsaid. — Words that found their way here",
+    template: "%s — unsaid.",
+  },
+  description:
+    "A personal collection of poems, melodies, stories, and thoughts by Thamidu Nadun.",
+  openGraph: {
+    title: "unsaid. — Words that found their way here",
+    description: "A personal collection by Thamidu Nadun.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${lora.variable} h-full antialiased`}
+    >
+      <body className="min-h-screen flex flex-col">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

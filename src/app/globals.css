@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf7;
+  --foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fbfaf7;
+  --card: #ffffff;
+  --muted-foreground: #77756f;
+  --border: #deddd7;
+  --ring: #77756f;
+  --accent: #171717;
+  --accent-soft: #edf0e7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-muted: #77756f;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-cormorant:
+    var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-lora: var(--font-lora), Times, "Times New Roman", serif;
+}
+
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --foreground: #fbfaf7;
+  }
+} */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.magic-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--muted-foreground);
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+.magic-cursor::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--background) 30%, transparent);
+  content: "";
+  transition:
+    inset 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.magic-cursor::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--foreground);
+  content: "";
+  transform: translate(-50%, -50%);
+  transition:
+    width 180ms ease,
+    height 180ms ease;
+}
+
+.magic-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.magic-cursor[data-hover="true"]::before {
+  inset: -8px;
+  border-color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+.magic-cursor[data-hover="true"]::after {
+  width: 6px;
+  height: 6px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .magic-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-cursor,
+  .magic-cursor::before,
+  .magic-cursor::after {
+    transition-duration: 1ms;
+  }
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
