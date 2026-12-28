@@ -6,5 +6,5 @@ export type ContentDto = {
   notes?: string;
   visibility: "public" | "private" | "unlisted";
   isFeatured: boolean;
-  createdAt: number;
+  createdAt: string;
 };
