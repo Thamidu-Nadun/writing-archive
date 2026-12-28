@@ -4,6 +4,7 @@ export const content = sqliteTable("content", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   title: text("title").notNull(),
   slug: text("slug").notNull(),
+  description: text("description"),
   content: text("content").notNull(),
   notes: text("notes"),
   createdAt: integer("created_at", {

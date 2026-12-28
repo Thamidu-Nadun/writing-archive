@@ -59,6 +59,23 @@ export default function ContentLayout() {
       </footer>
 
       <section
+        aria-label="Notes"
+        className="mt-6 border-t border-border pt-8 sm:mt-10 sm:pt-10"
+      >
+        <div className="border border-border/50 bg-background/50 p-6 sm:p-8 shadow-sm">
+          <h2 className="font-cormorant text-lg italic font-semibold text-foreground sm:text-xl">
+            A Note from the Author
+          </h2>
+          <p className="mt-3 font-lora text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            This poem was inspired by the fleeting nature of seasons and the
+            beauty that can be found in moments of transition. It reflects on
+            the impermanence of life and the importance of cherishing each
+            moment.
+          </p>
+        </div>
+      </section>
+
+      <section
         aria-label="Responses"
         className="mt-6 border-t border-border pt-8 sm:mt-10 sm:pt-10"
       >

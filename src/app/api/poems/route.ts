@@ -1,10 +1,7 @@
 import { NextResponse } from "next/server";
-import {
-  getPoems,
-  getPoemById,
-  getPoemBySlug,
-  createPoem,
-} from "@/src/lib/poems";
+import { getPoems, createPoem } from "@/src/lib/services/poemService";
+import { PoemDto } from "@/src/types/dto/poem";
+import { errorResponse, successResponse } from "@/src/lib/apiResponse";
 // const poems = [
 //   {
 //     id: 1,
@@ -37,4 +34,35 @@ import {
 export async function GET() {
   const poems = await getPoems();
   return NextResponse.json(poems);
+}
+
+export async function POST(request: Request) {
+  const data: PoemDto = await request.json();
+  try {
+    const newPoem = createPoem(data);
+
+    if (!newPoem) {
+      return errorResponse({
+        endpoint: request.url,
+        message: "Failed to create poem",
+        status: 500,
+        errors: "Poem creation returned null",
+      });
+    }
+
+    return successResponse({
+      endpoint: request.url,
+      message: "Poem created successfully",
+      status: 201,
+      data: newPoem,
+    });
+  } catch (error) {
+    console.error("Error creating poem:", error);
+    return errorResponse({
+      endpoint: request.url,
+      message: "Failed to create poem",
+      status: 500,
+      errors: error,
+    });
+  }
 }

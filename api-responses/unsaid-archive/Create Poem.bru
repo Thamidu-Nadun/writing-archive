@@ -1,0 +1,27 @@
+meta {
+  name: Create Poem
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{HOST}}/api/poems
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "example poem2",
+    "slug": "example-poem-2",
+    "content": "sun is bright, moon is cool",
+    "notes": "this is a example note",
+    "visibility": "public",
+    "isFeatured": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

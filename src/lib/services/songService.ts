@@ -1,0 +1,123 @@
+import { db } from "@/src/db";
+import { content, song } from "@/src/db/schema";
+import { eq } from "drizzle-orm";
+import { SongDto } from "@/src/types/dto/song";
+
+export function getSongs() {
+  const songs = db.query.song.findMany({
+    with: {
+      content: true,
+    },
+  });
+  return songs ?? [];
+}
+
+export function getSongBySlug(slug: string) {
+  const songData = db.query.song.findFirst({
+    with: {
+      content: true,
+    },
+    where: {
+      content: {
+        slug: slug,
+      },
+    },
+  });
+  return songData ?? null;
+}
+
+export function getSongById(id: number) {
+  const songData = db.query.song.findFirst({
+    with: {
+      content: true,
+    },
+    where: {
+      contentId: id,
+    },
+  });
+  return songData ?? null;
+}
+
+export function createSong(data: SongDto) {
+  try {
+    const res = db.transaction((tx) => {
+      const [newContent] = tx
+        .insert(content)
+        .values({
+          title: data.title,
+          slug: data.slug,
+          content: data.content,
+          isFeatured: data.isFeatured,
+          createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+          notes: data.notes ?? null,
+          visibility: data.visibility,
+        })
+        .returning()
+        .all();
+
+      const [newSong] = tx
+        .insert(song)
+        .values({
+          contentId: newContent.id,
+          albumCover: data.albumCover,
+          audioUrl: data.audioUrl,
+        })
+        .returning()
+        .all();
+
+      return { newContent, newSong };
+    });
+    return res;
+  } catch (error) {
+    console.error("Error creating song:", error);
+  }
+}
+
+export function updateSong(id: number, data: SongDto) {
+  try {
+    const res = db.transaction((tx) => {
+      const updatedContent = tx
+        .update(content)
+        .set({
+          title: data.title,
+          slug: data.slug,
+          content: data.content,
+          isFeatured: data.isFeatured,
+          createdAt: data.createdAt ? new Date(data.createdAt) : new Date(),
+          notes: data.notes ?? null,
+          visibility: data.visibility,
+        })
+        .where(eq(content.id, id))
+        .returning()
+        .all();
+
+      const updatedSong = tx
+        .update(song)
+        .set({
+          albumCover: data.albumCover,
+          audioUrl: data.audioUrl,
+        })
+        .where(eq(song.contentId, id))
+        .returning()
+        .all();
+
+      return { updatedContent, updatedSong };
+    });
+    return res;
+  } catch (error) {
+    console.error("Error updating song:", error);
+  }
+}
+
+export function deleteSong(id: number) {
+  try {
+    const res = db.delete(song).where(eq(song.contentId, id)).returning().get();
+    if (!res) {
+      console.error(`No song found with contentId ${id} to delete.`);
+      return null;
+    }
+    return res;
+  } catch (error) {
+    console.error("Error deleting song:", error);
+  }
+}

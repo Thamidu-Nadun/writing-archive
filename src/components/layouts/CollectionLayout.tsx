@@ -11,7 +11,7 @@ function formatDate(date: string) {
   }).format(new Date(date));
 }
 
-export default function PoemPage({
+export default function CollectionLayout({
   type,
   title,
   breadcrumbs,
