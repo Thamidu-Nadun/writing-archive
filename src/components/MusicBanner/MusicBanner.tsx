@@ -11,25 +11,54 @@ import {
   Play,
 } from "lucide-react";
 
-export default function MusicBanner() {
+type MusicBannerProps = {
+  title: string;
+  albumCover: string;
+  audioUrl: string;
+};
+
+function formatDuration(duration: number) {
+  if (!Number.isFinite(duration)) return "--:--";
+
+  const minutes = Math.floor(duration / 60);
+  const seconds = Math.floor(duration % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+export default function MusicBanner({
+  title,
+  albumCover,
+  audioUrl,
+}: MusicBannerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hasCopied, setHasCopied] = useState(false);
+  const [playbackError, setPlaybackError] = useState("");
+  const [duration, setDuration] = useState("--:--");
 
   const togglePlay = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlaying) {
+    if (!audioUrl.trim()) {
+      setPlaybackError("We can't play this audio.");
+      return;
+    }
+
+    if (!audio.paused) {
       audio.pause();
       setIsPlaying(false);
     } else {
+      setPlaybackError("");
       try {
         await audio.play();
         setIsPlaying(true);
       } catch (error) {
         console.error("Audio playback failed:", error);
+        setPlaybackError("We can't play this audio.");
       }
     }
   };
@@ -54,10 +83,11 @@ export default function MusicBanner() {
         className="group/play relative size-12 shrink-0 overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Image
-          src="/images/song-banner.jpg"
-          alt="The music cover"
+          src={albumCover}
+          alt={`${title} album cover`}
           fill
           sizes="48px"
+          unoptimized
           className="object-cover grayscale contrast-[1.08] brightness-90"
         />
 
@@ -72,12 +102,20 @@ export default function MusicBanner() {
 
       {/* Song Information */}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">The music</p>
-        <p className="truncate text-xs text-muted-foreground">Audio</p>
+        <p className="truncate text-sm font-medium">{title}</p>
+        {playbackError ? (
+          <p role="alert" className="truncate text-xs text-destructive">
+            {playbackError}
+          </p>
+        ) : (
+          <p className="truncate text-xs text-muted-foreground">Audio</p>
+        )}
       </div>
 
       {/* Duration */}
-      <span className="text-xs tabular-nums text-muted-foreground">3:04</span>
+      <span className="text-xs tabular-nums text-muted-foreground">
+        {duration}
+      </span>
 
       {/* More Options */}
       <div className="relative">
@@ -131,16 +169,18 @@ export default function MusicBanner() {
               {hasCopied ? "Link copied" : "Copy song link"}
             </button>
 
-            <a
-              role="menuitem"
-              href="/assets/song.wav"
-              download
-              onClick={() => setIsMenuOpen(false)}
-              className="flex w-full items-center gap-2 px-3 py-2 text-xs text-foreground transition-colors hover:bg-muted/10"
-            >
-              <Download className="size-4" />
-              Download audio
-            </a>
+            {audioUrl && (
+              <a
+                role="menuitem"
+                href={audioUrl}
+                download
+                onClick={() => setIsMenuOpen(false)}
+                className="flex w-full items-center gap-2 px-3 py-2 text-xs text-foreground transition-colors hover:bg-muted/10"
+              >
+                <Download className="size-4" />
+                Download audio
+              </a>
+            )}
           </div>
         )}
       </div>
@@ -148,8 +188,15 @@ export default function MusicBanner() {
       {/* Audio */}
       <audio
         ref={audioRef}
-        src="/assets/song.wav"
+        src={audioUrl || undefined}
         preload="metadata"
+        onLoadedMetadata={(event) =>
+          setDuration(formatDuration(event.currentTarget.duration))
+        }
+        onError={() => {
+          setIsPlaying(false);
+          setPlaybackError("We can't play this audio.");
+        }}
         onEnded={() => setIsPlaying(false)}
       />
     </div>

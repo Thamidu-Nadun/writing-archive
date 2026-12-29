@@ -8,7 +8,7 @@ function NoteSection() {
         <span className="text-zinc-400 text-xs tracking-widest uppercase">
           A NOTE FROM THE AUTHOR
         </span>
-        <h2 className="max-w-[25ch] text-[3.5rem] leading-[0.95] font-cormorant">
+        <h2 className="max-w-[25ch] text-[2.5rem] leading-none font-cormorant sm:text-[3rem] sm:leading-[0.98] md:text-[3.5rem] md:leading-[0.95]">
           “Not everything needs an audience. But some words deserve a place to
           stay.”
         </h2>

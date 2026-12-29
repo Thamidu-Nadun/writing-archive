@@ -57,9 +57,15 @@ export async function SongContent({
   const layoutProps: ContentLayoutProps = {
     title: "Music",
     type: "musics",
-    children: <MusicBanner />,
+    children: (
+      <MusicBanner
+        title={poem.content?.title ?? "Untitled"}
+        albumCover={poem.albumCover}
+        audioUrl={poem.audioUrl}
+      />
+    ),
     breadcrumbs: {
-      previousPages: { name: "All Songs", href: "/musics" },
+      previousPages: { name: "All Songs", href: "/music" },
     },
     data: data,
   };
