@@ -1,39 +1,38 @@
 import ContentLayout from "@/src/components/layouts/ContentLayout";
+import MusicBanner from "@/src/components/MusicBanner/MusicBanner";
+import { getSongBySlug } from "@/src/lib/services/songService";
 import { ContentItemProps, ContentLayoutProps } from "@/src/types/content";
+import { formatDate } from "@/src/utils/date";
 import { notFound } from "next/navigation";
-import { getPoemBySlug } from "@/src/lib/services/poemService";
 import { Suspense } from "react";
 
-const formatDate = (date: Date) => {
-  return date.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-};
-
-function Loading() {
+const Loading = () => {
   return (
     <div className="flex h-full w-full items-center justify-center">
       <p className="text-muted">Loading...</p>
     </div>
   );
-}
+};
 
-export default function Page({
+export default async function Page({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   return (
     <Suspense fallback={<Loading />}>
-      <PoemContent params={params} />
+      <SongContent params={params} />
     </Suspense>
   );
 }
 
-async function PoemContent({ params }: { params: Promise<{ slug: string }> }) {
+export async function SongContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const poem = await getPoemBySlug(slug);
+  const poem = await getSongBySlug(slug);
 
   if (!poem) {
     notFound();
@@ -53,14 +52,14 @@ async function PoemContent({ params }: { params: Promise<{ slug: string }> }) {
   };
 
   const layoutProps: ContentLayoutProps = {
-    title: "Poetry",
-    type: "poems",
+    title: "Music",
+    type: "musics",
+    children: <MusicBanner />,
     breadcrumbs: {
-      previousPages: { name: "All poems", href: "/poems" },
+      previousPages: { name: "All Songs", href: "/musics" },
     },
     data: data,
   };
-
   return (
     <main className="w-full flex-1 px-5 py-8 sm:px-8 md:px-12 md:py-14 lg:px-20 xl:px-24">
       <ContentLayout layoutProps={layoutProps} />

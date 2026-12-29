@@ -1,7 +1,10 @@
 import Link from "next/link";
 import BreadCrumb from "@/src/components/Breadcrumb/Breadcrumb";
 import { ArrowUpRight } from "lucide-react";
-import type { LayoutProps, ItemCardProps } from "@/src/types/collection";
+import type {
+  CollectionLayoutProps,
+  ItemCardProps,
+} from "@/src/types/collection";
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en", {
@@ -16,7 +19,7 @@ export default function CollectionLayout({
   title,
   breadcrumbs,
   items,
-}: LayoutProps) {
+}: CollectionLayoutProps) {
   return (
     <main className="w-full flex-1 px-6 py-10 md:px-12 md:py-16 lg:px-24 lg:py-20 xl:px-40">
       <header className="mb-12 md:mb-16">
@@ -49,14 +52,18 @@ export default function CollectionLayout({
         </div>
 
         <div>
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className="hover:translate-x-3 transition-transform duration-300"
-            >
-              <ItemCard item={item} type={type} />
-            </div>
-          ))}
+          {items.length === 0 && (
+            <p className="text-muted">No items found in this collection.</p>
+          )}
+          {items &&
+            items.map((item) => (
+              <div
+                key={item.id}
+                className="hover:translate-x-3 transition-transform duration-300"
+              >
+                <ItemCard item={item} type={type} />
+              </div>
+            ))}
         </div>
       </section>
     </main>

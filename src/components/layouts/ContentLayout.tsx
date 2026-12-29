@@ -2,20 +2,18 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import CommentBox from "../Comment/CommentBox";
 import { ContentLayoutProps } from "@/src/types/content";
-import { notFound } from "next/navigation";
+import LikeButton from "@/src/components/LikeButton/LikeButton";
 
 export default function ContentLayout({
   layoutProps,
 }: {
   layoutProps: ContentLayoutProps;
 }) {
-  const data = `I was wandering in a sleeping garden\nWhile daylight and clouds drifted slowly\nA rainbow appeared in a falling rain\nPainting colors across a world I had almost forgotten\n\nA small spring began to bloom\nWhere flowers had forgotten to bloom\nSlowly, the garden filled with colors I never knew\n\nThe rain turned into melody\nA song I could listen to endlessly\nI could hum along without knowing the final note\n\nI watched flowers reach towards the sky\nUnaware of autumn...`;
-
   return (
-    <article className="mx-auto max-w-5xl">
+    <article className="mx-auto max-w-5xl relative">
       <header className="border-b border-border pb-8 sm:pb-10">
         <Link
-          href="/poems"
+          href={layoutProps.breadcrumbs.previousPages.href}
           className="inline-flex items-center font-lora text-xs text-muted transition-colors hover:text-foreground"
         >
           <ArrowLeft aria-hidden="true" className="mr-2 size-4" />
@@ -61,11 +59,24 @@ export default function ContentLayout({
         </div>
       </section>
 
-      <footer className="border-t border-border py-6 font-lora text-xs leading-6 text-muted sm:py-7">
-        <p className="font-semibold uppercase tracking-[0.12em] text-foreground/80">
-          Thamidu Nadun
-        </p>
-        <p>A piece from the quietly. collection.</p>
+      {layoutProps.children && (
+        <div className="my-6 max-w-2xl border-t border-border pt-5 sm:mt-8 sm:pt-6">
+          {layoutProps.children}
+        </div>
+      )}
+
+      <footer className="border-t border-border flex items-center justify-between py-6 font-lora text-xs leading-6 text-muted sm:py-7">
+        <div>
+          <p className="font-semibold uppercase tracking-[0.12em] text-foreground/80">
+            Thamidu Nadun
+          </p>
+          <p>A piece from the quietly. collection.</p>
+        </div>
+        <div>
+          <div className="ml-auto flex items-center gap-2">
+            <LikeButton />
+          </div>
+        </div>
       </footer>
 
       <section

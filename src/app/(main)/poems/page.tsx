@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import type { LayoutProps } from "@/src/types/collection";
+import type { CollectionLayoutProps } from "@/src/types/collection";
 import CollectionLayout from "@/src/components/layouts/CollectionLayout";
 import { getPoems } from "@/src/lib/services/poemService";
+import { formatDate } from "@/src/utils/date";
 
 export const metadata: Metadata = {
   title: "Poems",
   description: "A collection of poems and words from unsaid.",
 };
 
-const formatDate = (date: Date) => {
-  return date.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-};
-
 export default async function PoemPage() {
   const poems = await getPoems();
   console.log(poems);
 
-  const data: LayoutProps["items"] = poems.map((poem) => ({
+  const data: CollectionLayoutProps["items"] = poems.map((poem) => ({
     id: poem.content?.id ?? 0,
     title: poem.content?.title ?? "",
     slug: poem.content?.slug ?? "",
@@ -29,7 +23,7 @@ export default async function PoemPage() {
       : "",
   }));
 
-  const layoutProps: LayoutProps = {
+  const layoutProps: CollectionLayoutProps = {
     type: "poems",
     title: "Poems",
     breadcrumbs: {

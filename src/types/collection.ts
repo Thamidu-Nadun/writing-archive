@@ -6,7 +6,7 @@ type ItemCardProps = {
   createdAt: string;
 };
 
-type LayoutProps = {
+type CollectionLayoutProps = {
   type: "poems" | "music" | "writing";
   title: string;
   breadcrumbs: {
@@ -16,4 +16,4 @@ type LayoutProps = {
   items: ItemCardProps[];
 };
 
-export type { ItemCardProps, LayoutProps };
+export type { ItemCardProps, CollectionLayoutProps };

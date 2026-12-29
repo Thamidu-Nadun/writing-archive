@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -25,38 +26,30 @@ function Navbar() {
           unsaid.
         </Link>
 
-        <div className="hidden md:flex items-center bg-zinc-50 border border-zinc-200 rounded-full px-1 py-1 gap-2">
+        <div className="hidden md:flex items-center px-1 py-1 gap-2">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className={`px-4 py-1.5 rounded-full text-sm transition-colors`}
+              className="px-4 py-1.5 hover:bg-zinc-50 rounded-md hover:text-zinc-700 text-sm transition-colors"
             >
               {item.name}
             </Link>
           ))}
         </div>
 
-        <button className="hidden md:flex items-center gap-2.5 bg-linear-to-r from-zinc-950 to-zinc-500 text-zinc-50 hover:text-zinc-200 text-sm font-medium pl-5 pr-2 py-2 rounded-full cursor-pointer border-0">
-          Get started
-          <span className="size-7 rounded-full bg-white flex items-center justify-center">
-            <svg
-              width="12"
-              height="10"
-              viewBox="0 0 12 10"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M.6 4.602h10m-4-4 4 4-4 4"
-                stroke="#3f3f47"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        <Link
+          href="/studio"
+          className="hidden group main-btn md:flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer"
+        >
+          studio
+          <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+            />
           </span>
-        </button>
+        </Link>
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
@@ -84,26 +77,18 @@ function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <button className="flex items-center justify-center gap-2.5 bg-linear-to-r from-zinc-950 to-zinc-500 text-zinc-50 text-sm font-medium px-5 py-2.5 rounded-full cursor-pointer border-0 mt-3 w-fit">
-              Get started
-              <span className="size-7 rounded-full bg-white flex items-center justify-center">
-                <svg
-                  width="12"
-                  height="10"
-                  viewBox="0 0 12 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M.6 4.602h10m-4-4 4 4-4 4"
-                    stroke="#3f3f47"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+            <Link
+              href="/studio"
+              className="group main-btn flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer mt-3 w-fit"
+            >
+              studio
+              <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                />
               </span>
-            </button>
+            </Link>
           </div>
         )}
       </nav>
