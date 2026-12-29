@@ -12,7 +12,7 @@ export function getComments() {
   return comments ?? [];
 }
 
-export function getCommentsByContentId(contentId: number) {
+export async function getCommentsByContentId(contentId: number) {
   const comments = db.query.comment.findMany({
     where: {
       contentId: contentId,

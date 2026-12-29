@@ -2,10 +2,12 @@ import "server-only";
 
 import { poem, content } from "@/src/db/schema";
 import { db } from "@/src/db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { PoemDto } from "@/src/types/dto/poem";
 
-export function getPoems(orderBy: "asc" | "desc" = "desc") {
+export function getPoems(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
   const poems = db.query.poem.findMany({
     with: {
       content: {
@@ -112,6 +114,25 @@ export function updatePoem(id: number, data: PoemDto) {
     return res;
   } catch (error) {
     console.error("Error updating poem:", error);
+    return null;
+  }
+}
+
+export function likePoem(id: number, liked: boolean = true) {
+  try {
+    const res = db
+      .update(content)
+      .set({
+        likes: liked
+          ? sql`${content.likes} + 1`
+          : sql`CASE WHEN ${content.likes} > 0 THEN ${content.likes} - 1 ELSE 0 END`,
+      })
+      .where(eq(content.id, id))
+      .returning()
+      .get();
+    return res;
+  } catch (error) {
+    console.error("Error updating poem like:", error);
     return null;
   }
 }

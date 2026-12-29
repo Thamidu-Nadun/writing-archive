@@ -6,8 +6,8 @@ export function getComments() {
   return comments ?? [];
 }
 
-export function getCommentsByContentId(contentId: number) {
-  const comments = commentRepo.getCommentsByContentId(contentId);
+export async function getCommentsByContentId(contentId: number) {
+  const comments = await commentRepo.getCommentsByContentId(contentId);
   return comments ?? [];
 }
 

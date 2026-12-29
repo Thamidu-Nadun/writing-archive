@@ -1,8 +1,10 @@
 import * as poemRepo from "@/src/lib/repo/poemRepo";
 import { PoemDto } from "@/src/types/dto/poem";
 
-export function getPoems(orderBy: "asc" | "desc" = "desc") {
-  const poems = poemRepo.getPoems(orderBy);
+export function getPoems(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
+  const poems = poemRepo.getPoems({ orderBy });
   return poems ?? [];
 }
 
@@ -24,6 +26,11 @@ export function createPoem(data: PoemDto) {
 export function updatePoem(id: number, data: PoemDto) {
   const updatedPoem = poemRepo.updatePoem(id, data);
   return updatedPoem ?? null;
+}
+
+export function likePoem(id: number, liked: boolean = true) {
+  const likedPoem = poemRepo.likePoem(id, liked);
+  return likedPoem ?? null;
 }
 
 export function deletePoem(id: number) {

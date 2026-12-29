@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PoemPage() {
-  const poems = await getPoems();
+  const poems = await getPoems({ orderBy: "desc" });
   console.log(poems);
 
   const data: CollectionLayoutProps["items"] = poems.map((poem) => ({

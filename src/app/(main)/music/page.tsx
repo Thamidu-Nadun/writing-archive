@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function MusicPage() {
-  const musics = await getSongs();
+  const musics = await getSongs({ orderBy: "desc" });
 
   const data: CollectionLayoutProps["items"] = musics.map((music) => ({
     id: music.content?.id ?? 0,

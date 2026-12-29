@@ -39,6 +39,7 @@ export async function SongContent({
   }
 
   const data: ContentItemProps = {
+    id: poem.content?.id ?? 0,
     title: poem.content?.title ?? "",
     slug: poem.content?.slug ?? "",
     description: poem.content?.description ?? "",
@@ -49,6 +50,8 @@ export async function SongContent({
     isFeatured: poem.content?.isFeatured ?? false,
     visibility: poem.content?.visibility ?? "public",
     notes: poem.content?.notes ?? "",
+    likes: poem.content?.likes ?? 0,
+    views: poem.content?.views ?? 0,
   };
 
   const layoutProps: ContentLayoutProps = {

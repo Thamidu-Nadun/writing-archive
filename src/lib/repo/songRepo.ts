@@ -1,9 +1,11 @@
 import { db } from "@/src/db";
 import { content, song } from "@/src/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { SongDto } from "@/src/types/dto/song";
 
-export function getSongs(orderBy: "asc" | "desc" = "desc") {
+export function getSongs(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
   const songs = db.query.song.findMany({
     with: {
       content: {
@@ -119,6 +121,25 @@ export function updateSong(id: number, data: SongDto) {
     return res;
   } catch (error) {
     console.error("Error updating song:", error);
+  }
+}
+
+export function likeSong(id: number, liked: boolean = true) {
+  try {
+    const res = db
+      .update(content)
+      .set({
+        likes: liked
+          ? sql`${content.likes} + 1`
+          : sql`CASE WHEN ${content.likes} > 0 THEN ${content.likes} - 1 ELSE 0 END`,
+      })
+      .where(eq(content.id, id))
+      .returning()
+      .get();
+    return res;
+  } catch (error) {
+    console.error("Error updating song like:", error);
+    return null;
   }
 }
 

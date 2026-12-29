@@ -4,6 +4,7 @@ import {
   getPoemBySlug,
   updatePoem,
   deletePoem,
+  likePoem,
 } from "@/src/lib/services/poemService";
 import { PoemDto } from "@/src/types/dto/poem";
 
@@ -151,6 +152,50 @@ export async function DELETE(
     return errorResponse({
       endpoint: request.url,
       message: `Failed to delete poem with id ${id}`,
+      status: 500,
+      errors: error,
+    });
+  }
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ key: string }> },
+) {
+  const { key } = await params;
+  const id = /^\d+$/.test(key) ? Number(key) : null;
+
+  if (!id) {
+    return errorResponse({
+      endpoint: request.url,
+      message: `Invalid poem ID: '${key}'`,
+      status: 400,
+    });
+  }
+
+  try {
+    const body = (await request.json()) as { liked?: boolean };
+    const liked = body.liked !== false;
+    const poem = likePoem(id, liked);
+
+    if (!poem) {
+      return errorResponse({
+        endpoint: request.url,
+        message: `Poem '${id}' not found`,
+        status: 404,
+      });
+    }
+
+    return successResponse({
+      endpoint: request.url,
+      message: liked ? `Poem '${id}' liked successfully` : `Poem '${id}' unliked successfully`,
+      status: 200,
+      data: poem,
+    });
+  } catch (error) {
+    return errorResponse({
+      endpoint: request.url,
+      message: `Failed to update like for poem '${id}'`,
       status: 500,
       errors: error,
     });

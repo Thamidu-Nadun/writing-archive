@@ -9,6 +9,7 @@ export default function ContentLayout({
 }: {
   layoutProps: ContentLayoutProps;
 }) {
+  console.log(layoutProps.data);
   return (
     <article className="mx-auto max-w-5xl relative">
       <header className="border-b border-border pb-8 sm:pb-10">
@@ -74,7 +75,11 @@ export default function ContentLayout({
         </div>
         <div>
           <div className="ml-auto flex items-center gap-2">
-            <LikeButton />
+            <LikeButton
+              key={`${layoutProps.type}-${layoutProps.data?.id ?? "none"}`}
+              contentId={layoutProps.data?.id}
+              likeCount={layoutProps.data?.likes}
+            />
           </div>
         </div>
       </footer>
@@ -101,7 +106,7 @@ export default function ContentLayout({
         aria-label="Responses"
         className="mt-6 border-t border-border pt-8 sm:mt-10 sm:pt-10"
       >
-        <CommentBox />
+        <CommentBox contentId={layoutProps.data?.id} />
       </section>
     </article>
   );

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WritingPage() {
-  const writings = await getWritings();
+  const writings = await getWritings({ orderBy: "desc" });
   const data: CollectionLayoutProps["items"] = writings.map((writing) => ({
     id: writing.content?.id ?? 0,
     title: writing.content?.title ?? "",

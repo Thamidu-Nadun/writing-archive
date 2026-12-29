@@ -1,9 +1,11 @@
 import { db } from "@/src/db";
 import { content, writing } from "@/src/db/schema";
 import { WritingDto } from "@/src/types/dto/writing";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
-export function getWritings(orderBy: "asc" | "desc" = "desc") {
+export function getWritings(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
   try {
     const writings = db.query.writing.findMany({
       with: {
@@ -126,6 +128,25 @@ export function updateWriting(id: number, data: Partial<WritingDto>) {
     });
   } catch (error) {
     console.error("Error updating writing:", error);
+    return null;
+  }
+}
+
+export function likeWriting(id: number, liked: boolean = true) {
+  try {
+    const updatedWriting = db
+      .update(content)
+      .set({
+        likes: liked
+          ? sql`${content.likes} + 1`
+          : sql`CASE WHEN ${content.likes} > 0 THEN ${content.likes} - 1 ELSE 0 END`,
+      })
+      .where(eq(content.id, id))
+      .returning()
+      .get();
+    return updatedWriting;
+  } catch (error) {
+    console.error("Error updating writing like:", error);
     return null;
   }
 }

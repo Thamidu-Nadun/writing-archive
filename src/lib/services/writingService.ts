@@ -1,8 +1,10 @@
 import * as writingRepo from "@/src/lib/repo/writingRepo";
 import { WritingDto } from "@/src/types/dto/writing";
 
-export function getWritings(orderBy: "asc" | "desc" = "desc") {
-  return writingRepo.getWritings(orderBy);
+export function getWritings(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
+  return writingRepo.getWritings({ orderBy });
 }
 
 export function getWritingBySlug(slug: string) {
@@ -19,6 +21,10 @@ export function createWriting(data: WritingDto) {
 
 export function updateWriting(id: number, data: WritingDto) {
   return writingRepo.updateWriting(id, data);
+}
+
+export function likeWriting(id: number, liked: boolean = true) {
+  return writingRepo.likeWriting(id, liked);
 }
 
 export function deleteWriting(id: number) {

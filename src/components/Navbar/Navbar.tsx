@@ -16,6 +16,10 @@ const navItems: NavItemProp[] = [
   { name: "about", href: "/about" },
 ];
 
+const getStartButton = {
+  name: "Dashboard",
+  href: "/dashboard",
+};
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,10 +43,10 @@ function Navbar() {
         </div>
 
         <Link
-          href="/studio"
+          href={getStartButton.href}
           className="hidden group main-btn md:flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer"
         >
-          studio
+          {getStartButton.name}
           <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
             <ArrowUpRight
               aria-hidden="true"
@@ -78,10 +82,10 @@ function Navbar() {
               </Link>
             ))}
             <Link
-              href="/studio"
+              href={getStartButton.href}
               className="group main-btn flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer mt-3 w-fit"
             >
-              studio
+              {getStartButton.name}
               <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
                 <ArrowUpRight
                   aria-hidden="true"

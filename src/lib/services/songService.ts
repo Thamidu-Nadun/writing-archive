@@ -1,8 +1,10 @@
 import * as songRepo from "@/src/lib/repo/songRepo";
 import { SongDto } from "@/src/types/dto/song";
 
-export function getSongs(orderBy: "asc" | "desc" = "desc") {
-  const songs = songRepo.getSongs(orderBy);
+export function getSongs(
+  { orderBy }: { orderBy: "asc" | "desc" } = { orderBy: "desc" },
+) {
+  const songs = songRepo.getSongs({ orderBy });
   return songs ?? [];
 }
 
@@ -24,6 +26,11 @@ export function createSong(data: SongDto) {
 export function updateSong(id: number, data: SongDto) {
   const updatedSong = songRepo.updateSong(id, data);
   return updatedSong ?? null;
+}
+
+export function likeSong(id: number, liked: boolean = true) {
+  const likedSong = songRepo.likeSong(id, liked);
+  return likedSong ?? null;
 }
 
 export function deleteSong(id: number) {
