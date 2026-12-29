@@ -7,6 +7,8 @@ import {
   PenLine,
 } from "lucide-react";
 import { db } from "@/src/db";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 const typeDetails = {
   poem: { label: "Poem", Icon: PenLine, href: "/poems" },
@@ -14,7 +16,24 @@ const typeDetails = {
   writing: { label: "Writing", Icon: FileText, href: "/writing" },
 } as const;
 
-export default async function WorksPage() {
+function Loading() {
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <p className="text-muted">Loading...</p>
+    </div>
+  );
+}
+
+export default function WorksPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <WorksContent />
+    </Suspense>
+  );
+}
+
+export async function WorksContent() {
+  await connection();
   const works = await db.query.content.findMany({
     with: {
       poem: { columns: { contentId: true } },

@@ -1,0 +1,18 @@
+services:
+  unsaid:
+    image: nadundev/unsaid:latest
+    container_name: unsaid
+    restart: unless-stopped
+
+    ports:
+      - "6000:6000"
+
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: /data/prod.db
+
+    volumes:
+      - unsaid-data:/data
+
+volumes:
+  unsaid-data:

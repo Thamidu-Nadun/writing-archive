@@ -3,13 +3,32 @@ import type { CollectionLayoutProps } from "@/src/types/collection";
 import CollectionLayout from "@/src/components/layouts/CollectionLayout";
 import { formatDate } from "@/src/utils/date";
 import { getWritings } from "@/src/lib/services/writingService";
+import { Suspense } from "react";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "A collection of writings and words from unsaid.",
 };
 
-export default async function WritingPage() {
+function Loading() {
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <p className="text-muted">Loading...</p>
+    </div>
+  );
+}
+
+export default function WritingPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <WritingContent />
+    </Suspense>
+  );
+}
+
+export async function WritingContent() {
+  await connection();
   const writings = await getWritings({ orderBy: "desc" });
   const data: CollectionLayoutProps["items"] = writings.map((writing) => ({
     id: writing.content?.id ?? 0,

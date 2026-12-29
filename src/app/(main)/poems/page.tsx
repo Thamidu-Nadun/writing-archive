@@ -3,13 +3,32 @@ import type { CollectionLayoutProps } from "@/src/types/collection";
 import CollectionLayout from "@/src/components/layouts/CollectionLayout";
 import { getPoems } from "@/src/lib/services/poemService";
 import { formatDate } from "@/src/utils/date";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Poems",
   description: "A collection of poems and words from unsaid.",
 };
 
-export default async function PoemPage() {
+function Loading() {
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <p className="text-muted">Loading...</p>
+    </div>
+  );
+}
+
+export default function PoemPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <PoemContent />
+    </Suspense>
+  );
+}
+
+export async function PoemContent() {
+  await connection();
   const poems = await getPoems({ orderBy: "desc" });
   console.log(poems);
 
