@@ -3,7 +3,7 @@ import { content, song } from "@/src/db/schema";
 import { eq } from "drizzle-orm";
 import { SongDto } from "@/src/types/dto/song";
 
-export function getSongs() {
+export function getSongs(orderBy: "asc" | "desc" = "desc") {
   const songs = db.query.song.findMany({
     with: {
       content: {
@@ -16,6 +16,9 @@ export function getSongs() {
         },
       },
     },
+    orderBy: (song, { desc, asc }) => [
+      orderBy === "desc" ? desc(song.contentId) : asc(song.contentId),
+    ],
   });
   return songs ?? [];
 }

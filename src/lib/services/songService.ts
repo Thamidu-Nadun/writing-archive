@@ -1,8 +1,8 @@
 import * as songRepo from "@/src/lib/repo/songRepo";
 import { SongDto } from "@/src/types/dto/song";
 
-export function getSongs() {
-  const songs = songRepo.getSongs();
+export function getSongs(orderBy: "asc" | "desc" = "desc") {
+  const songs = songRepo.getSongs(orderBy);
   return songs ?? [];
 }
 

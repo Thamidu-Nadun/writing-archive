@@ -5,7 +5,7 @@ import { db } from "@/src/db";
 import { eq } from "drizzle-orm";
 import { PoemDto } from "@/src/types/dto/poem";
 
-export function getPoems() {
+export function getPoems(orderBy: "asc" | "desc" = "desc") {
   const poems = db.query.poem.findMany({
     with: {
       content: {
@@ -18,6 +18,9 @@ export function getPoems() {
         },
       },
     },
+    orderBy: (poem, { desc, asc }) => [
+      orderBy === "desc" ? desc(poem.contentId) : asc(poem.contentId),
+    ],
   });
   return poems ?? [];
 }

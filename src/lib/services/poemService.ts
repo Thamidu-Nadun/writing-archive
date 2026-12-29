@@ -1,8 +1,8 @@
 import * as poemRepo from "@/src/lib/repo/poemRepo";
 import { PoemDto } from "@/src/types/dto/poem";
 
-export function getPoems() {
-  const poems = poemRepo.getPoems();
+export function getPoems(orderBy: "asc" | "desc" = "desc") {
+  const poems = poemRepo.getPoems(orderBy);
   return poems ?? [];
 }
 
