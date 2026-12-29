@@ -4,6 +4,8 @@ import { Cormorant, Lora } from "next/font/google";
 import "../globals.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import TransitionProvider from "../../providers/TransitionProvider";
+import { Suspense } from "react";
 
 const cormorant = Cormorant({
   subsets: ["latin"],
@@ -41,9 +43,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorant.variable} ${lora.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
-        <Navbar />
-        {children}
-        <Footer />
+        <TransitionProvider>
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
+          {children}
+          <Footer />
+        </TransitionProvider>
       </body>
     </html>
   );

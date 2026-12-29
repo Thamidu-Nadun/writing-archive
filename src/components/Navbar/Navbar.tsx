@@ -1,6 +1,6 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "next-transition-router";
 import { useState } from "react";
 
 type NavItemProp = {
