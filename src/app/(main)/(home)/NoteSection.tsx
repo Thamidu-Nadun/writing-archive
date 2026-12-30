@@ -20,7 +20,7 @@ function NoteSection() {
           finding their shape.
         </p>
         <Link
-          href="/notes"
+          href="/poems"
           className="w-fit text-sm font-medium text-zinc-50 hover:text-zinc-300 transition-colors flex items-center gap-2.5"
         >
           Read more

@@ -29,8 +29,8 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --font-cormorant:
-    var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-lora: var(--font-lora), Times, "Times New Roman", serif;
+    var(--font-cormorant), var(--font-sinhala), "Times New Roman", Times, serif;
+  --font-lora: var(--font-lora), var(--font-sinhala), serif;
 }
 
 /* @media (prefers-color-scheme: dark) {

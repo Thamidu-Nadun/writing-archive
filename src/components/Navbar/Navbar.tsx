@@ -12,7 +12,6 @@ const navItems: NavItemProp[] = [
   { name: "poems", href: "/poems" },
   { name: "music", href: "/music" },
   { name: "writing", href: "/writing" },
-  { name: "archive", href: "/archive" },
   { name: "about", href: "/about" },
 ];
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cormorant, Lora } from "next/font/google";
+import { Cormorant, Lora, Abhaya_Libre } from "next/font/google";
 import "../globals.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
@@ -22,6 +22,13 @@ const lora = Lora({
   display: "swap",
 });
 
+const abhayaLibre = Abhaya_Libre({
+  subsets: ["sinhala"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sinhala",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "unsaid. — Words that found their way here",
@@ -40,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${lora.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${lora.variable} ${abhayaLibre.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <TransitionProvider>

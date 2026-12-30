@@ -7,7 +7,7 @@ type ItemCardProps = {
 };
 
 type CollectionLayoutProps = {
-  type: "poems" | "music" | "writing";
+  type: "poems" | "music" | "writing" | "archive";
   title: string;
   breadcrumbs: {
     previousPages?: { name: string; href: string }[];

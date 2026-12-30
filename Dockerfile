@@ -27,6 +27,12 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npm run build
 
+# Temporary database initialization image
+FROM builder AS db-init
+
+ENV NODE_ENV=development
+
+CMD ["npm", "run", "db:push"]
 
 # Stage 3: Production image
 FROM node:22-bookworm-slim AS runner
