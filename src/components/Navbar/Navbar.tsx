@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "next-transition-router";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 type NavItemProp = {
   name: string;
@@ -70,29 +70,35 @@ function Navbar() {
         </button>
 
         {menuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white border-t border-zinc-200 flex flex-col p-5 gap-1 md:hidden z-50">
-            {navItems.map((item) => (
+          <Fragment>
+            <div className="absolute top-full left-0 w-full bg-white border-t border-zinc-200 flex flex-col p-5 gap-1 md:hidden z-50">
+              {navItems.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`px-4 py-2.5 rounded-lg text-sm`}
+                >
+                  {item.name}
+                </Link>
+              ))}
               <Link
-                key={item.name}
-                href={item.href}
-                className={`px-4 py-2.5 rounded-lg text-sm`}
+                href={getStartButton.href}
+                className="group main-btn flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer mt-3 w-fit"
               >
-                {item.name}
+                {getStartButton.name}
+                <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                  />
+                </span>
               </Link>
-            ))}
-            <Link
-              href={getStartButton.href}
-              className="group main-btn flex items-center gap-2.5 border border-zinc-800 text-sm font-medium pl-4 pr-2 py-1 rounded-md cursor-pointer mt-3 w-fit"
-            >
-              {getStartButton.name}
-              <span className="size-7 flex items-center justify-center font-bold text-zinc-700">
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-4 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
-                />
-              </span>
-            </Link>
-          </div>
+            </div>
+            <div
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 top-40 bottom-0 left-0 right-0 bg-transparent z-40 md:hidden"
+            />
+          </Fragment>
         )}
       </nav>
     </div>
