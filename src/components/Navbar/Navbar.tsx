@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "next-transition-router";
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 
 type NavItemProp = {
   name: string;
@@ -21,6 +21,20 @@ const getStartButton = {
 };
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const touchHandled = useRef(false);
+
+  const handleTouch = () => {
+    touchHandled.current = true;
+    setMenuOpen(false);
+  };
+  const handleClick = () => {
+    if (touchHandled.current) {
+      touchHandled.current = false;
+      return;
+    }
+
+    setMenuOpen(false);
+  };
 
   return (
     <div>
@@ -95,7 +109,8 @@ function Navbar() {
               </Link>
             </div>
             <div
-              onClick={() => setMenuOpen(false)}
+              onClick={handleClick}
+              onTouchEnd={handleTouch}
               className="fixed inset-0 top-40 bottom-0 left-0 right-0 bg-transparent z-40 md:hidden"
             />
           </Fragment>
