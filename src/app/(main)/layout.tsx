@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import TransitionProvider from "../../providers/TransitionProvider";
 import { Suspense } from "react";
+import GlobalClick from "@/src/components/GlobalClick/GlobalClick";
 
 const cormorant = Cormorant({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${cormorant.variable} ${lora.variable} ${abhayaLibre.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col">
+        <GlobalClick />
         <TransitionProvider>
           <Suspense fallback={null}>
             <Navbar />
