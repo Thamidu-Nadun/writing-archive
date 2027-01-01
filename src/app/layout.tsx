@@ -33,14 +33,16 @@ export default function GlobalLayout({
       lang="en"
       className={`${cormorant.variable} ${lora.variable} ${abhayaLibre.variable} h-full antialiased`}
     >
-      <head>
+      <body className="min-h-screen">
+        {children}
+
         <Script
           defer
           src="https://umami-two-kappa-41.vercel.app/script.js"
           data-website-id="2a1d787f-1d8a-47ed-953d-2f89276fdfa2"
-        ></Script>
-      </head>
-      {children}
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

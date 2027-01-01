@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     //   lang="en"
     //   className={`${cormorant.variable} ${lora.variable} ${abhayaLibre.variable} h-full antialiased`}
     // >
-    <body className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       {/* <GlobalClick /> */}
       <TransitionProvider>
         <Suspense fallback={null}>
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Footer />
       </TransitionProvider>
-    </body>
+    </div>
     // </html>
   );
 }
