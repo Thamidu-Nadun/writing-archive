@@ -1,5 +1,6 @@
 import { Abhaya_Libre, Cormorant, Lora } from "next/font/google";
 import Script from "next/script";
+import "./globals.css";
 
 const cormorant = Cormorant({
   subsets: ["latin"],
