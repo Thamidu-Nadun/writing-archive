@@ -29,7 +29,8 @@ jobs:
         with:
           images: ${{ secrets.DOCKER_HUB_USERNAME }}/unsaid
           tags: |
-            type=ref,event=branch
+            type=raw,value=latest
+            type=sha
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
