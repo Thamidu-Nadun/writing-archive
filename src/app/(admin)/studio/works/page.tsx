@@ -9,6 +9,12 @@ import {
 import { db } from "@/src/db";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Works",
+  description: "A collection of works in the studio.",
+};
 
 const typeDetails = {
   poem: { label: "Poem", Icon: PenLine, href: "/poems" },

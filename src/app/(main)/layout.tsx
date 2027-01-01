@@ -30,19 +30,19 @@ import GlobalClick from "@/src/components/GlobalClick/GlobalClick";
 //   display: "swap",
 // });
 
-// export const metadata: Metadata = {
-//   title: {
-//     default: "unsaid. — Words that found their way here",
-//     template: "%s — unsaid.",
-//   },
-//   description:
-//     "A personal collection of poems, melodies, stories, and thoughts by Thamidu Nadun.",
-//   openGraph: {
-//     title: "unsaid. — Words that found their way here",
-//     description: "A personal collection by Thamidu Nadun.",
-//     type: "website",
-//   },
-// };
+export const metadata: Metadata = {
+  title: {
+    default: "unsaid. — Words that found their way here",
+    template: "%s — unsaid.",
+  },
+  description:
+    "A personal collection of poems, melodies, stories, and thoughts by Thamidu Nadun.",
+  openGraph: {
+    title: "unsaid. — Words that found their way here",
+    description: "A personal collection by Thamidu Nadun.",
+    type: "website",
+  },
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
