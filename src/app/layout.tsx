@@ -44,12 +44,12 @@ export default function GlobalLayout({
       <body className="min-h-screen">
         {children}
 
-        <Script
+        {/* <Script
           defer
           src={umamiUrl}
           data-website-id={umamiWebsiteId}
           strategy="afterInteractive"
-        />
+        /> */}
       </body>
     </html>
   );

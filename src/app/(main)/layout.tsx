@@ -13,10 +13,14 @@ export const metadata: Metadata = {
   },
   description:
     "A personal collection of poems, melodies, stories, and thoughts by Thamidu Nadun.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  ),
   openGraph: {
     title: "unsaid. — Words that found their way here",
     description: "A personal collection by Thamidu Nadun.",
     type: "website",
+    images: ["/api/og"],
   },
 };
 
