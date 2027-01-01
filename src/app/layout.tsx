@@ -29,6 +29,13 @@ export default function GlobalLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const umamiUrl =
+    process.env.NEXT_PUBLIC_UMAMI_URL ??
+    "https://umami-two-kappa-41.vercel.app/script.js";
+  const umamiWebsiteId =
+    process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ??
+    "2a1d787f-1d8a-47ed-953d-2f89276fdfa2";
+
   return (
     <html
       lang="en"
@@ -39,8 +46,8 @@ export default function GlobalLayout({
 
         <Script
           defer
-          src="https://umami-two-kappa-41.vercel.app/script.js"
-          data-website-id="2a1d787f-1d8a-47ed-953d-2f89276fdfa2"
+          src={umamiUrl}
+          data-website-id={umamiWebsiteId}
           strategy="afterInteractive"
         />
       </body>
